@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Sinh viên - ST23C</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F4F7FF;
+            --surface: #FFFFFF;
+            --surface-strong: #F1F5F9;
+            --border: #E2E8F0;
+            --text: #0F172A;
+            --muted: #64748B;
+            --primary: #4338CA;
+            --primary-soft: #EEF2FF;
+            --success: #10B981;
+            --danger: #EF4444;
+            --shadow: 0 24px 50px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .page {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .brand h1 {
+            font-size: clamp(1.9rem, 2.4vw, 2.5rem);
+            letter-spacing: -0.03em;
+        }
+
+        .brand span {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card strong {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            margin-top: 0.5rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 320px minmax(0, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .panel {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .panel h2,
+        .panel h3 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .panel p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin: 0.5rem 0 0;
+        }
+
+        .form-card {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-card label {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        .form-control,
+        .form-control[type=file] {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0.95rem 1rem;
+            background: #fff;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control:focus,
+        .form-control[type=file]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(67, 56, 202, 0.12);
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .actions .button {
+            padding: 0.95rem 1.3rem;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .button-secondary {
+            background: #fff;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .button-success {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .button-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .button-warning {
+            background: #F59E0B;
+            color: #fff;
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-bar input {
+            flex: 1;
+        }
+
+        .table-card {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 740px;
+        }
+
+        th,
+        td {
+            padding: 1rem 1rem;
+            text-align: left;
+        }
+
+        thead th {
+            background: #F8FAFF;
+            color: var(--muted);
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+        }
+
+        tbody tr:hover {
+            background: rgba(67, 56, 202, 0.04);
+        }
+
+        td {
+            color: var(--text);
+            vertical-align: middle;
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .avatar.placeholder {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #E2E8F0;
+            color: #475569;
+            font-weight: 700;
+        }
+
+        .small-btn {
+            padding: 0.55rem 0.9rem;
+            border-radius: 12px;
+            border: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .small-btn-warning {
+            background: #F59E0B;
+            color: #fff;
+        }
+
+        .small-btn-danger {
+            background: #DC2626;
+            color: #fff;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--muted);
+        }
+
+        .footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 980px) {
+            .overview {
+                grid-template-columns: 1fr;
+            }
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .topbar,
+            .search-bar,
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .actions .button,
+            .search-bar button,
+            .search-bar input {
+                width: 100%;
+            }
+            table {
+                min-width: 620px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header class="topbar">
+        <div class="brand">
+            <h1>ST23C Student Manager</h1>
+            <span>Giao diện mới cho hệ thống quản lý sinh viên</span>
+        </div>
+        <a class="button button-secondary" href="/student-manager">Chuyển sang view đơn giản</a>
+    </header>
+
+    <div class="overview">
+        <div class="card">
+            <strong id="totalCount">0</strong>
+            <p>Tổng số sinh viên hiện có</p>
+        </div>
+        <div class="card">
+            <strong id="averageAge">0.0</strong>
+            <p>Độ tuổi trung bình</p>
+        </div>
+        <div class="card">
+            <strong>ST23C</strong>
+            <p>Thư viện quản lý, tìm kiếm, xuất dữ liệu</p>
+        </div>
+    </div>
+
+    <section class="dashboard">
+        <div class="card panel form-card">
+            <div>
+                <h2 id="formTitle">Thêm mới sinh viên</h2>
+                <p>Nhập thông tin sinh viên để thêm vào hệ thống.</p>
+            </div>
+
+            <div>
+                <div style="display:none;" id="idGroup">
+                    <label for="studentId">Mã Sinh viên (ID)</label>
+                    <input type="number" id="studentId" class="form-control" readonly>
+                </div>
+
+                <div>
+                    <label for="name">Họ và tên</label>
+                    <input type="text" id="name" class="form-control" placeholder="Nhập họ và tên...">
+                </div>
+
+                <div>
+                    <label for="age">Tuổi</label>
+                    <input type="number" id="age" class="form-control" min="1" max="100" placeholder="Nhập tuổi...">
+                </div>
+
+                <div>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="example@email.com">
+                </div>
+
+                <div>
+                    <label for="avatarFile">Avatar</label>
+                    <input type="file" id="avatarFile" class="form-control" accept="image/*">
+                </div>
+
+                <div class="actions">
+                    <button class="button button-primary" onclick="saveStudent()" id="btnSave">Lưu sinh viên</button>
+                    <button class="button button-secondary" onclick="clearForm()">Hủy / Làm mới</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="search-bar">
+                <button class="button button-primary" onclick="clearForm()">+ Thêm mới</button>
+                <input type="text" id="keyword" class="form-control" placeholder="Tìm theo tên..." onkeyup="if(event.key==='Enter') searchStudent()">
+                <button class="button button-secondary" onclick="loadStudents()">Tải lại</button>
+                <button class="button button-danger" onclick="deleteAllStudents()">Xóa tất cả</button>
+            </div>
+
+            <div class="actions" style="justify-content:flex-start;">
+                <button class="button button-warning" onclick="window.open('/api/students/export/pdf', '_blank')">Xuất PDF</button>
+                <button class="button button-success" onclick="window.open('/api/students/export/excel', '_blank')">Xuất Excel</button>
+            </div>
+
+            <div class="table-card">
+                <table id="studentTable">
+                    <thead>
+                    <tr>
+                        <th>Ảnh</th>
+                        <th>IDSV</th>
+                        <th>Họ tên</th>
+                        <th>Tuổi</th>
+                        <th>Email</th>
+                        <th style="text-align:right;">Hành động</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr><td colspan="6" class="empty-state">Đang tải dữ liệu...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        © 2026 Quản lý Sinh viên - ST23C
+    </div>
+</div>
+
+<script>
+    const API_URL = '/api/students';
+    let isEditing = false;
+
+    async function loadStudents() {
+        loadStats();
+        try {
+            const res = await fetch(API_URL);
+            if (!res.ok) throw new Error('Lỗi tải dữ liệu');
+            const data = await res.json();
+            renderTable(data);
+        } catch (err) {
+            console.error(err);
+            document.querySelector('#studentTable tbody').innerHTML = '<tr><td colspan="6" class="empty-state">Không thể tải dữ liệu. Vui lòng thử lại.</td></tr>';
+        }
+    }
+
+    async function loadStats() {
+        try {
+            const res = await fetch(`${API_URL}/stats`);
+            const stats = await res.json();
+            document.getElementById('totalCount').innerText = stats.totalCount || 0;
+            document.getElementById('averageAge').innerText = stats.averageAge || 0;
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    function renderTable(data) {
+        const tbody = document.querySelector('#studentTable tbody');
+        if (!data || data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Chưa có sinh viên nào trong hệ thống.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = data.map(s => {
+            const avatar = s.avatar ? `<img src="${s.avatar}" alt="Avatar" class="avatar">` : `<div class="avatar placeholder">${s.name ? s.name.charAt(0) : '?'}</div>`;
+            return `
+                <tr>
+                    <td>${avatar}</td>
+                    <td><strong>${s.id}</strong></td>
+                    <td>${s.name}</td>
+                    <td>${s.age}</td>
+                    <td>${s.email}</td>
+                    <td style="text-align:right;">
+                        <button class="small-btn small-btn-warning" onclick="editStudent(${s.id})">Sửa</button>
+                        <button class="small-btn small-btn-danger" onclick="deleteStudent(${s.id})">Xóa</button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    async function searchStudent() {
+        const keyword = document.getElementById('keyword').value.trim();
+        if (!keyword) return loadStudents();
+        try {
+            const res = await fetch(`${API_URL}/search?keyword=${encodeURIComponent(keyword)}`);
+            const data = await res.json();
+            renderTable(data);
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    async function saveStudent() {
+        const id = document.getElementById('studentId').value.trim();
+        const name = document.getElementById('name').value.trim();
+        const age = document.getElementById('age').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const fileInput = document.getElementById('avatarFile');
+
+        if (!name || !age || !email) {
+            alert('Vui lòng điền đầy đủ Tên, Tuổi và Email.');
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('age', age);
+        formData.append('email', email);
+        if (fileInput.files.length > 0) {
+            formData.append('avatarFile', fileInput.files[0]);
+        }
+
+        const path = isEditing ? `${API_URL}/update/${id}` : API_URL;
+        try {
+            const res = await fetch(path, { method: 'POST', body: formData });
+            if (!res.ok) throw new Error('Lỗi lưu');
+            alert(isEditing ? 'Cập nhật thành công!' : 'Thêm mới thành công!');
+            clearForm();
+            loadStudents();
+        } catch (err) {
+            console.error(err);
+            alert('Không thể lưu thông tin sinh viên.');
+        }
+    }
+
+    async function editStudent(id) {
+        try {
+            const res = await fetch(`${API_URL}/${id}`);
+            if (!res.ok) throw new Error('Không tìm thấy sinh viên');
+            const student = await res.json();
+            document.getElementById('studentId').value = student.id;
+            document.getElementById('idGroup').style.display = 'block';
+            document.getElementById('name').value = student.name;
+            document.getElementById('age').value = student.age;
+            document.getElementById('email').value = student.email;
+            isEditing = true;
+            document.getElementById('formTitle').innerText = 'Cập nhật sinh viên';
+            document.getElementById('btnSave').innerText = 'Cập nhật & lưu';
+            document.getElementById('btnSave').classList.remove('button-primary');
+            document.getElementById('btnSave').classList.add('button-warning');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+            console.error(err);
+            alert('Không thể tải thông tin sinh viên.');
+        }
+    }
+
+    async function deleteStudent(id) {
+        if (!confirm(`Bạn có chắc chắn muốn xóa sinh viên ID ${id}?`)) return;
+        try {
+            const res = await fetch(`${API_URL}/delete/${id}`, { method: 'POST' });
+            if (!res.ok) throw new Error('Lỗi xóa');
+            loadStudents();
+        } catch (err) {
+            console.error(err);
+            alert('Xóa thất bại.');
+        }
+    }
+
+    async function deleteAllStudents() {
+        if (!confirm('Bạn có chắc chắn muốn xóa tất cả sinh viên?')) return;
+        try {
+            const res = await fetch(`${API_URL}/delete-all`, { method: 'POST' });
+            if (!res.ok) throw new Error('Lỗi xóa');
+            clearForm();
+            loadStudents();
+        } catch (err) {
+            console.error(err);
+            alert('Xóa tất cả thất bại.');
+        }
+    }
+
+    function clearForm() {
+        document.getElementById('studentId').value = '';
+        document.getElementById('idGroup').style.display = 'none';
+        document.getElementById('name').value = '';
+        document.getElementById('age').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('avatarFile').value = '';
+        document.getElementById('formTitle').innerText = 'Thêm mới sinh viên';
+        document.getElementById('btnSave').innerText = 'Lưu sinh viên';
+        document.getElementById('btnSave').classList.remove('button-warning');
+        document.getElementById('btnSave').classList.add('button-primary');
+        isEditing = false;
+    }
+
+    loadStudents();
+</script>
+</body>
+</html>
+        th:last-child { border-top-right-radius: 8px; }
+
+        tbody tr:hover {
+            background-color: #F9FAFB;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        /* Dashboard Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-card h4 {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            .body {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Hệ thống Quản lý Sinh viên</h2>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Tổng số sinh viên</h4>
+                <div class="value" id="totalCount">0</div>
+            </div>
+            <div class="stat-card" style="border-left-color: #10B981;">
+                <h4>Độ tuổi trung bình</h4>
+                <div class="value" id="averageAge">0.0</div>
+            </div>
+        </div>
+
+        <div class="layout">
+            <!-- Form Section -->
+            <div class="card">
+                <h3 id="formTitle">Thêm Mới Sinh viên</h3>
+                
+                <div class="form-group" id="idGroup" style="display: none;">
+                    <label for="studentId">Mã Sinh Viên (IDSV)</label>
+                    <input type="number" id="studentId" class="form-control" readonly style="background-color: #f3f4f6;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">Họ và Tên</label>
+                    <input type="text" id="name" class="form-control" placeholder="Nhập họ và tên...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Tuổi (1 - 100)</label>
+                    <input type="number" id="age" class="form-control" placeholder="Nhập tuổi..." min="1" max="100">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="example@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="avatarFile">Ảnh đại diện (Tùy chọn)</label>
+                    <input type="file" id="avatarFile" class="form-control" accept="image/*">
+                </div>
+                
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary" onclick="saveStudent()" id="btnSave">Lưu Sinh Viên</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearForm()">Hủy / Làm mới</button>
+                </div>
+            </div>
+
+            <!-- Data Section -->
+            <div class="card">
+                <div class="search-bar">
+                    <button type="button" class="btn btn-primary" onclick="clearForm()" style="background-color: #4F46E5;">+ Thêm Mới</button>
+                    <input type="text" id="keyword" class="form-control" placeholder="Nhập tên sinh viên cần tìm..." onkeyup="if(event.key === 'Enter') searchStudent()">
+                    <button type="button" class="btn btn-secondary" onclick="loadStudents()">Tải lại</button>
+                    <button type="button" class="btn btn-danger" onclick="deleteAllStudents()" style="background-color: #991B1B;">Xóa tất cả</button>
+                    <button type="button" class="btn btn-danger" onclick="window.open('/api/students/export/pdf', '_blank')">Xuất PDF</button>
+                    <button type="button" class="btn btn-warning" style="background-color: #10B981; color: white; border: none;" onclick="window.open('/api/students/export/excel', '_blank')" onmouseover="this.style.backgroundColor='#059669'" onmouseout="this.style.backgroundColor='#10B981'">Xuất Excel</button>
+                </div>
+
+                <div class="table-container">
+                    <table id="studentTable">
+                        <thead>
+                            <tr>
+                                <th>Ảnh</th>
+                                <th>IDSV</th>
+                                <th>Họ Tên</th>
+                                <th>Tuổi</th>
+                                <th>Email</th>
+                                <th style="text-align: right;">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "/api/students";
+        let isEditing = false;
+
+        // Load all students on startup
+        async function loadStudents() {
+            loadStats();
+            try {
+                const res = await fetch(API_URL);
+                if (!res.ok) throw new Error('Network response was not ok');
+                const data = await res.json();
+                renderTable(data);
+            } catch (error) {
+                console.error("Error loading students:", error);
+                alert("Không thể tải danh sách sinh viên. Vui lòng kiểm tra kết nối API.");
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const res = await fetch(`${API_URL}/stats`);
+                const stats = await res.json();
+                document.getElementById("totalCount").innerText = stats.totalCount;
+                document.getElementById("averageAge").innerText = stats.averageAge;
+            } catch (error) {
+                console.error("Error loading stats:", error);
+            }
+        }
+
+        // Render table rows
+        function renderTable(data) {
+            const tbody = document.querySelector("#studentTable tbody");
+            
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Không tìm thấy sinh viên nào</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = data.map(s => {
+                const avatarHtml = s.avatar 
+                    ? `<img src="${s.avatar}" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">`
+                    : `<div style="width: 40px; height: 40px; border-radius: 50%; background-color: #E5E7EB; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #6B7280;">${s.name.charAt(0)}</div>`;
+                
+                return `
+                <tr>
+                    <td>${avatarHtml}</td>
+                    <td><strong>${s.id}</strong></td>
+                    <td>${s.name}</td>
+                    <td>${s.age}</td>
+                    <td>${s.email}</td>
+                    <td style="text-align: right;">
+                        <button class="btn btn-sm btn-warning" onclick="editStudent(${s.id})">Sửa</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteStudent(${s.id})">Xóa</button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        // Search students
+        async function searchStudent() {
+            const kw = document.getElementById("keyword").value.trim();
+            if (!kw) {
+                loadStudents();
+                return;
+            }
+            try {
+                const res = await fetch(`${API_URL}/search?keyword=${encodeURIComponent(kw)}`);
+                const data = await res.json();
+                renderTable(data);
+            } catch (error) {
+                console.error("Error searching:", error);
+            }
+        }
+
+        // Add or Update student
+        async function saveStudent() {
+            const idInput = document.getElementById("studentId");
+            const nameInput = document.getElementById("name");
+            const ageInput = document.getElementById("age");
+            const emailInput = document.getElementById("email");
+
+            const id = idInput.value.trim();
+            const name = nameInput.value.trim();
+            const age = ageInput.value.trim();
+            const email = emailInput.value.trim();
+
+            if (!name || !age || !email) {
+                alert("Vui lòng điền đầy đủ Tên, Tuổi, Email!");
+                return;
+            }
+
+            const formData = new FormData();
+            if (id) {
+                formData.append("id", id);
+            }
+            formData.append("name", name);
+            formData.append("age", age);
+            formData.append("email", email);
+
+            const fileInput = document.getElementById("avatarFile");
+            if (fileInput.files.length > 0) {
+                formData.append("avatarFile", fileInput.files[0]);
+            }
+
+            try {
+                if (isEditing) {
+                    // Update existing
+                    const res = await fetch(`${API_URL}/update/${id}`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    if (res.ok) {
+                        alert("Cập nhật thành công!");
+                    }
+                } else {
+                    // Add new
+                    const res = await fetch(API_URL, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    if (res.ok) {
+                        alert("Thêm mới thành công!");
+                    }
+                }
+                clearForm();
+                loadStudents();
+            } catch (error) {
+                console.error("Error saving student:", error);
+                alert("Đã xảy ra lỗi khi lưu thông tin.");
+            }
+        }
+
+        // Delete student
+        async function deleteStudent(id) {
+            if(confirm(`Bạn có chắc chắn muốn xóa sinh viên có ID: ${id}?`)) {
+                try {
+                    const res = await fetch(`${API_URL}/delete/${id}`, { method: 'POST' });
+                    if (res.ok) {
+                        loadStudents();
+                    } else {
+                        alert("Xóa thất bại!");
+                    }
+                } catch (error) {
+                    console.error("Error deleting student:", error);
+                }
+            }
+        }
+
+        async function deleteAllStudents() {
+            if(confirm("BẠN CÓ CHẮC CHẮN MUỐN XÓA TOÀN BỘ DANH SÁCH SINH VIÊN? Hành động này không thể hoàn tác!")) {
+                try {
+                    const res = await fetch(`${API_URL}/delete-all`, { method: 'POST' });
+                    if (res.ok) {
+                        loadStudents();
+                    } else {
+                        alert("Xóa tất cả thất bại!");
+                    }
+                } catch (error) {
+                    console.error("Error deleting all students:", error);
+                }
+            }
+        }
+
+        // Load student data into form for editing
+        async function editStudent(id) {
+            try {
+                const res = await fetch(`${API_URL}/${id}`);
+                const s = await res.json();
+                
+                document.getElementById("studentId").value = s.id;
+                document.getElementById("idGroup").style.display = "block";
+                
+                document.getElementById("name").value = s.name;
+                document.getElementById("age").value = s.age;
+                document.getElementById("email").value = s.email;
+                
+                isEditing = true;
+                document.getElementById("formTitle").innerText = "Cập nhật Sinh viên";
+                document.getElementById("btnSave").innerText = "Cập nhật & Lưu";
+                document.getElementById("btnSave").classList.remove("btn-primary");
+                document.getElementById("btnSave").classList.add("btn-warning");
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (error) {
+                console.error("Error fetching student details:", error);
+            }
+        }
+
+        // Reset form
+        function clearForm() {
+            document.getElementById("studentId").value = "";
+            document.getElementById("idGroup").style.display = "none";
+            
+            document.getElementById("name").value = "";
+            document.getElementById("age").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("avatarFile").value = "";
+            
+            isEditing = false;
+            document.getElementById("formTitle").innerText = "Thêm Mới Sinh viên";
+            document.getElementById("btnSave").innerText = "Lưu Sinh Viên";
+            document.getElementById("btnSave").classList.remove("btn-warning");
+            document.getElementById("btnSave").classList.add("btn-primary");
+            
+            document.getElementById("name").focus();
+        }
+
+        // Initialize
+        loadStudents();
+    </script>
+</body>
+</html>

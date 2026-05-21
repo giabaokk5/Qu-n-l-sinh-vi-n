@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách sinh viên</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F8FAFC;
+            --card: #FFFFFF;
+            --border: #E5E7EB;
+            --text: #111827;
+            --muted: #6B7280;
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --success: #10B981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .title {
+            font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 0.97rem;
+            margin-top: 0.35rem;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.3rem;
+            border: none;
+            border-radius: 999px;
+            background: var(--primary);
+            color: #fff;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: 0 22px 40px rgba(15, 23, 42, 0.06);
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-item {
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            background: #F8FAFD;
+            border: 1px solid var(--border);
+        }
+
+        .summary-item strong {
+            display: block;
+            font-size: 1.45rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .summary-item span {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+        }
+
+        th, td {
+            padding: 1rem 1rem;
+            text-align: left;
+        }
+
+        th {
+            background: #F9FAFB;
+            color: var(--muted);
+            font-size: 0.82rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:last-child {
+            border-bottom: none;
+        }
+
+        td {
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        tbody tr:hover {
+            background: rgba(79, 70, 229, 0.04);
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.45rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .note {
+            color: var(--muted);
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 780px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <div>
+            <h1 class="title">Danh sách sinh viên</h1>
+            <p class="subtitle">Xem thông tin, tuổi và email của sinh viên trong hệ thống.</p>
+        </div>
+        <a class="button" href="/">Về trang chủ</a>
+    </header>
+
+    <div class="summary">
+        <div class="summary-item">
+            <strong th:text="${students.size()}">0</strong>
+            <span>Tổng số sinh viên</span>
+        </div>
+        <div class="summary-item">
+            <strong>4</strong>
+            <span>Trường hiển thị</span>
+        </div>
+        <div class="summary-item">
+            <strong>Giao diện mới</strong>
+            <span>Thân thiện với người dùng</span>
+        </div>
+    </div>
+
+    <section class="card">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Họ tên</th>
+                    <th>Tuổi</th>
+                    <th>Email</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="sv : ${students}">
+                    <td th:text="${sv.id}"></td>
+                    <td th:text="${sv.name}"></td>
+                    <td th:text="${sv.age}"></td>
+                    <td th:text="${sv.email}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="note">Danh sách được cập nhật tự động từ hệ thống quản lý sinh viên.</p>
+    </section>
+</div>
+</body>
+</html>
+
